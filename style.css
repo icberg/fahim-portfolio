@@ -861,6 +861,7 @@ img, video { max-width: 100%; display: block; }
 }
 
 .project {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -869,6 +870,51 @@ img, video { max-width: 100%; display: block; }
   flex-direction: column;
   box-shadow: var(--shadow-sm);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.share-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-muted);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.share-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.share-btn.copied {
+  border-color: var(--status-green);
+  color: var(--status-green);
+  background: var(--status-green-bg);
+}
+
+.share-btn svg {
+  flex-shrink: 0;
+}
+
+.spotlight .share-btn {
+  top: 24px;
+  right: 24px;
+}
+
+@media (max-width: 520px) {
+  .share-btn-label { display: none; }
+  .share-btn { padding: 7px; }
 }
 
 .project.hidden-card {

@@ -142,3 +142,53 @@ const observer = new IntersectionObserver(
   { threshold: 0.1 }
 );
 revealEls.forEach((el) => observer.observe(el));
+
+// 8. Per-Project Share Links (copies a direct link to that project's standalone page)
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  // Fallback for non-secure contexts / older embedded browsers.
+  return new Promise((resolve, reject) => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error("execCommand copy failed"));
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
+document.querySelectorAll(".share-btn").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const slug = btn.getAttribute("data-slug");
+    if (!slug) return;
+    const url = new URL(`project.html?id=${slug}`, window.location.href).href;
+    const label = btn.querySelector(".share-btn-label");
+    const resetLabel = (text, delay) => {
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        if (label) label.textContent = text;
+      }, delay);
+    };
+    copyTextToClipboard(url)
+      .then(() => {
+        btn.classList.add("copied");
+        if (label) label.textContent = "Copied!";
+        resetLabel("Share", 1800);
+      })
+      .catch(() => {
+        if (label) label.textContent = "Copy failed";
+        resetLabel("Share", 2200);
+      });
+  });
+});
