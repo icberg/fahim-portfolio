@@ -166,7 +166,8 @@ img, video { max-width: 100%; display: block; }
   gap: 10px;
 }
 
-.theme-toggle {
+.theme-toggle,
+.icon-link {
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -177,10 +178,11 @@ img, video { max-width: 100%; display: block; }
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color 0.2s, transform 0.2s, color 0.2s;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.icon-link:hover {
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-1px);
