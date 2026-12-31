@@ -107,7 +107,9 @@ function wireShareButtons(scope) {
 // truth stays index.html — this page just extracts and displays one card).
 async function loadProject() {
   const container = document.getElementById("projectDetail");
-  const slug = new URLSearchParams(window.location.search).get("id");
+  const RENAMED = { "harmony-reach-eye-twin": "eyetwin-triage" }; // old shared links
+  const requested = new URLSearchParams(window.location.search).get("id");
+  const slug = RENAMED[requested] || requested;
 
   if (!slug) {
     container.innerHTML = `<p class="error-note">No project specified. <a href="index.html#work">Browse all projects on the full portfolio &rarr;</a></p>`;

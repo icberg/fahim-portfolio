@@ -65,7 +65,7 @@
       <div class="currently-box reveal">
         <span class="mono-label">Currently</span>
         <p><strong>Final-year BSc student in Information Processing Science (DICE)</strong> at the University of Oulu, focusing on Human-Computer Interaction, and continuing into the Master's programme.</p>
-        <p><strong>Open to:</strong> research assistant roles, research projects and Master's thesis topics in digital health. I'm most interested in human-in-the-loop AI that supports clinicians rather than replacing them. See my remote eye-screening work in <a href="#harmony-reach-eye-twin">Harmony Reach</a> and <a href="#topcon-healthcare">Topcon</a>.</p>
+        <p><strong>Open to:</strong> research assistant roles, research projects and Master's thesis topics in digital health. I'm most interested in human-in-the-loop AI that supports clinicians rather than replacing them. See my remote eye-screening work in <a href="#eyetwin-triage">EyeTwin Triage</a> and <a href="#topcon-healthcare">Topcon</a>.</p>
         <p><strong>Next step:</strong> I want my Master's thesis to lead into a PhD on the same topic.</p>
       </div>
 
@@ -263,40 +263,41 @@
 
     <div class="project-grid" id="projectGrid">
 
-      <!-- 3. HARMONY REACH — EYE TWIN SIMULATOR (FULL WIDTH INTERACTIVE SHOWCASE) -->
-      <article id="harmony-reach-eye-twin" class="project project-full reveal" data-category="healthtech leadership">
-        <button class="share-btn" data-slug="harmony-reach-eye-twin" type="button" aria-label="Copy shareable link to this project" title="Copy shareable link to this project">
+      <!-- 3. EYETWIN TRIAGE (FULL WIDTH INTERACTIVE SHOWCASE) -->
+      <article id="eyetwin-triage" class="project project-full reveal" data-category="healthtech leadership">
+        <span id="harmony-reach-eye-twin"></span><!-- old link target, kept so shared links still work -->
+        <button class="share-btn" data-slug="eyetwin-triage" type="button" aria-label="Copy shareable link to this project" title="Copy shareable link to this project">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           <span class="share-btn-label">Share</span>
         </button>
         <div class="project-top">
-          <span class="project-cat">Digital health · Working prototype · 3D / WebGL</span>
+          <span class="project-cat">Digital health · Working prototype · Human-in-the-loop AI</span>
           <span class="project-status status-live">Interactive Prototype</span>
         </div>
-        <h3>Harmony Reach — Eye-Screening Prototype</h3>
-        <p class="project-role">Software, AI &amp; viability lead · Team project · Product Development course, Univ. of Oulu · Topcon Healthcare case, 2026</p>
+        <h3>EyeTwin Triage — Remote Diabetic Eye Screening</h3>
+        <p class="project-role">Software, AI &amp; viability lead · Team project · Started as a Topcon Healthcare case in the Product Development course, Univ. of Oulu, 2026</p>
         <div class="case-steps">
-          <p><strong>The problem.</strong> Our Figma flow showed the service idea, but static screens couldn't show a photo taken in a screening van turning up as a 3D eye on a doctor's screen somewhere else.</p>
-          <p><strong>What I did.</strong> I built a working web prototype that connects three people: an operator in a screening van takes an eye photo, a remote doctor reviews a 3D model of the eye, and the patient follows their result with a code.</p>
-          <p><strong>Result.</strong> The app checks photo quality on the spot, so a bad photo is retaken straight away instead of calling the patient back. Urgent cases go to the top of the doctor's list. It is a concept, not a medical device.</p>
+          <p><strong>The problem.</strong> Eye screening in remote places only helps if a doctor far away can trust what arrives, decide quickly, and see why the system suggests what it does. Static screens couldn't show that.</p>
+          <p><strong>What I did.</strong> I designed the screens in Figma and built a working web prototype that connects three people: a screening assistant captures the eye, a remote doctor reviews a 3D eye twin and decides, and the patient follows their result. I then improved it using published advice on safe decision support for doctors.</p>
+          <p><strong>Result.</strong> The system suggests how urgent each case is and shows its reasons, but the doctor always makes the final decision. If the photo is too poor, it says so instead of guessing. It also has a study mode with eight test cases and data export, for piloting research on how doctors work with AI. It is a concept, not a medical device.</p>
         </div>
 
         <div class="role-cards-grid">
           <div class="role-mini-card">
-            <strong>01 · Operator (Edge Van)</strong>
-            <p>Intake, then photo capture with pupil centring, an automatic in-browser image-quality check (sharpness, light, glare, centring), and send. Designed for a trained non-specialist driver, not an optometrist.</p>
+            <strong>01 · Operator (Remote Screening Point)</strong>
+            <p>Takes an eye photo that must pass four checks: sharpness, light, glare and centring. After three failed photos, the case goes to a doctor with no suggested plan. Visits are saved without signal and sent later. Designed for a trained assistant in a health centre, pharmacy or mobile unit, not an eye specialist.</p>
           </div>
           <div class="role-mini-card">
             <strong>02 · Remote Doctor</strong>
-            <p>A live queue sorted by urgency, a rotatable 3D eye textured with the patient's real iris, a 3D retina surface built from the fundus photo, visit history, and a Green / Amber / Red triage decision.</p>
+            <p>Works through a queue sorted by urgency. In study mode, the doctor grades the photo before seeing the 3D twin or the AI's opinion, so neither can sway the first judgement. Each suggestion, such as "Refer within 4 weeks", shows the rule behind it. Changing it needs a reason.</p>
           </div>
           <div class="role-mini-card">
             <strong>03 · Patient Portal</strong>
-            <p>Enters a visit code, follows a plain-language timeline (captured → in review → result), and inspects their own interactive 3D eye twin.</p>
+            <p>Opens the result with a visit code and date of birth. Sees a simple timeline, what the result means, what to do next, and a 3D eye or a text-only version.</p>
           </div>
         </div>
 
-        <p class="spotlight-note" style="margin-bottom:16px;">The 3D eye is a visual model built from a photo. It does not measure or diagnose anything, and the optional AI check only looks at photo quality.</p>
+        <p class="spotlight-note" style="margin-bottom:16px;">All patients, scans and AI opinions in the demo are simulated. The suggestions follow published eye-care guidelines (ICO 2017 and DRCR), and nothing here is a diagnosis.</p>
 
         <div class="browser-mockup">
           <div class="browser-bar">
@@ -304,7 +305,7 @@
             <div class="browser-url">harmony-reach-eye-twin.vercel.app/#operator</div>
             <a class="browser-open-btn" href="https://harmony-reach-eye-twin.vercel.app/#operator" target="_blank" rel="noopener">Open Fullscreen ↗</a>
           </div>
-          <iframe src="https://harmony-reach-eye-twin.vercel.app/#operator" title="Harmony Reach Eye Twin Simulator — live prototype" loading="lazy" allow="fullscreen" class="interactive-iframe"></iframe>
+          <iframe src="https://harmony-reach-eye-twin.vercel.app/#operator" title="EyeTwin Triage — live prototype" loading="lazy" allow="fullscreen" class="interactive-iframe"></iframe>
         </div>
 
         <div class="project-tags">
